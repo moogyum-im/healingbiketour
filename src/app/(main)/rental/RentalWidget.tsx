@@ -139,7 +139,7 @@ export default function RentalWidget({
         storeId: process.env.NEXT_PUBLIC_PORTONE_STORE_ID!,
         channelKey: selectedMethod?.channelKey ?? '',
         paymentId: `rn${bookingId.replace(/-/g, '')}`,
-        orderName: `${selectedBike.brand} ${selectedBike.model} 렌탈 ${duration.label}`,
+        orderName: `${selectedBike.brand} ${selectedBike.model} 렌탈(대여) ${duration.label}`,
         totalAmount: isPayPal ? totalUsdCents : total,
         currency: isPayPal ? 'CURRENCY_USD' : 'CURRENCY_KRW',
         payMethod: isPayPal ? 'PAYPAL' : 'CARD',
@@ -283,7 +283,7 @@ export default function RentalWidget({
           <div>
             <label className="flex items-center gap-2 text-sm font-bold text-zinc-700 mb-2">
               <Clock className="h-4 w-4 text-emerald-600" />
-              렌탈 시간
+              렌탈(대여) 시간
             </label>
             <div className="grid grid-cols-4 gap-2">
               {DURATION_OPTIONS.map((opt) => {
@@ -367,7 +367,7 @@ export default function RentalWidget({
           {/* 72시간+ 문의 안내 */}
           {isInquiry && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-              <p className="text-sm font-bold text-amber-800 mb-1">4일 이상 장기 렌탈</p>
+              <p className="text-sm font-bold text-amber-800 mb-1">4일 이상 장기 렌탈(대여)</p>
               <p className="text-xs text-amber-700 mb-3">별도 협의가 필요합니다. 아래로 바로 문의해 주세요.</p>
               <div className="flex flex-col gap-2">
                 <a

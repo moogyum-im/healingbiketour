@@ -5,7 +5,7 @@ import Image from 'next/image'
 import PopupActions from './PopupActions'
 
 const POSITION_LABEL: Record<string, string> = {
-  all: '전체', home: '홈', tours: '투어', rental: '렌탈', about: '회사소개',
+  all: '전체', home: '홈', tours: '투어', rental: '렌탈(대여)', about: '회사소개',
 }
 
 export default async function PopupsAdminPage() {

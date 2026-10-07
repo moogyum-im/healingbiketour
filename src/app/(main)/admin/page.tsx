@@ -112,7 +112,7 @@ export default async function AdminDashboard() {
           <h2 className="font-bold text-zinc-900">최근 예약</h2>
           <div className="flex items-center gap-3 text-xs">
             <Link href="/admin/bookings" className="text-emerald-600 hover:underline">투어 전체 →</Link>
-            <Link href="/admin/rental-bookings" className="text-emerald-600 hover:underline">렌탈 전체 →</Link>
+            <Link href="/admin/rental-bookings" className="text-emerald-600 hover:underline">렌탈(대여) 전체 →</Link>
           </div>
         </div>
         <div className="divide-y divide-zinc-100">
@@ -130,7 +130,7 @@ export default async function AdminDashboard() {
                       ? 'bg-sky-100 text-sky-700'
                       : 'bg-violet-100 text-violet-700'
                   }`}>
-                    {booking.type === 'rental' ? '렌탈' : '투어'}
+                    {booking.type === 'rental' ? '렌탈(대여)' : '투어'}
                   </span>
 
                   {/* 제목 + 예약자 */}

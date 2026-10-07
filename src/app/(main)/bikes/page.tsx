@@ -7,7 +7,7 @@ import { RENTAL_PRICES, type BikeRentalPrice } from '@/lib/rental-prices'
 import { formatPrice, type Currency } from '@/utils/format'
 
 export const metadata: Metadata = {
-  title: '자전거렌탈예약하기',
+  title: '자전거렌탈(대여)예약하기',
   description: '힐링바이크투어의 프리미엄 자전거 라인업을 소개합니다.',
 }
 

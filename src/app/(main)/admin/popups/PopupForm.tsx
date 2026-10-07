@@ -19,7 +19,7 @@ const POSITIONS = [
   { value: 'all',    label: '전체 페이지' },
   { value: 'home',   label: '홈' },
   { value: 'tours',  label: '투어 목록' },
-  { value: 'rental', label: '자전거 렌탈' },
+  { value: 'rental', label: '자전거 렌탈(대여)' },
   { value: 'about',  label: '회사소개' },
 ]
 

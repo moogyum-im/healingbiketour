@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import RentalStatusSelect from './RentalStatusSelect'
 
-export const metadata = { title: '렌탈 예약 관리 | 관리자' }
+export const metadata = { title: '렌탈(대여) 예약 관리 | 관리자' }
 
 interface PageProps {
   searchParams: Promise<{ status?: string; search?: string }>
@@ -46,7 +46,7 @@ export default async function AdminRentalBookingsPage({ searchParams }: PageProp
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900">렌탈 예약 관리</h1>
+          <h1 className="text-2xl font-bold text-zinc-900">렌탈(대여) 예약 관리</h1>
           <p className="mt-1 text-sm text-zinc-500">
             총 {bookings?.length ?? 0}건 · 확정 매출{' '}
             <span className="font-semibold text-emerald-700">
@@ -154,7 +154,7 @@ export default async function AdminRentalBookingsPage({ searchParams }: PageProp
           </table>
           {(bookings ?? []).length === 0 && (
             <div className="py-16 text-center text-sm text-zinc-400">
-              조건에 맞는 렌탈 예약이 없습니다.
+              조건에 맞는 렌탈(대여) 예약이 없습니다.
             </div>
           )}
         </div>

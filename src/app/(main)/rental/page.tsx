@@ -8,8 +8,8 @@ import { getLocale } from 'next-intl/server'
 import { formatPrice, type Currency } from '@/utils/format'
 
 export const metadata: Metadata = {
-  title: '자전거 렌탈 | 힐링바이크투어',
-  description: '로드·MTB·미니로드 고급 자전거를 합리적인 가격에 렌탈하세요. 헬멧·자물쇠·펌프 무상 제공.',
+  title: '자전거 렌탈(대여) | 힐링바이크투어',
+  description: '로드·MTB·미니로드 고급 자전거를 합리적인 가격에 렌탈(대여)하세요. 헬멧·자물쇠·펌프 무상 제공.',
 }
 
 const LOCALE_CURRENCY: Record<string, Currency> = {
@@ -352,9 +352,9 @@ export default async function RentalPage({
       {/* Hero */}
       <div className="bg-zinc-950 py-16 text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-emerald-500 mb-2">Bike Rental</p>
-        <h1 className="text-4xl font-black text-white sm:text-5xl">자전거 렌탈</h1>
+        <h1 className="text-4xl font-black text-white sm:text-5xl">자전거 렌탈(대여)</h1>
         <p className="mt-3 text-zinc-400 max-w-lg mx-auto leading-relaxed">
-          고급 자전거를 원하는 기간만큼 렌탈하세요.<br />
+          고급 자전거를 원하는 기간만큼 렌탈(대여)하세요.<br />
           <span className="text-emerald-400 font-semibold">헬멧 · 자물쇠 · 펌프 · 거치대</span> 무상 제공
         </p>
       </div>
@@ -434,7 +434,7 @@ export default async function RentalPage({
                       <div className="mt-5 rounded-xl border border-dashed border-zinc-200 bg-zinc-50 px-4 py-3">
                         <p className="flex items-center gap-1.5 text-xs font-bold text-zinc-500 mb-2">
                           <Tag className="h-3.5 w-3.5" />
-                          렌탈 단가 (1대 기준)
+                          렌탈(대여) 단가 (1대 기준)
                         </p>
                         <div className="grid grid-cols-3 gap-2 text-center">
                           <div className="rounded-lg bg-white border border-zinc-200 py-2">

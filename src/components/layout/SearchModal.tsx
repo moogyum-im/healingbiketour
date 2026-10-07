@@ -18,7 +18,7 @@ const STATIC_PAGES = [
   { title: '회사소개',   subtitle: '힐링바이크투어 소개',   href: '/about',   keywords: '회사 소개 가이드 인증서 위치 지도 연락처 대표' },
   { title: '자전거 소개',subtitle: '자전거 라인업',         href: '/bikes',   keywords: '자전거 소개 종류 브랜드 목록' },
   { title: '투어 예약',  subtitle: '전체 투어 목록',        href: '/tours',   keywords: '투어 예약 한강 라이딩 가이드 코스' },
-  { title: '자전거 렌탈',subtitle: '렌탈 예약하기',         href: '/rental',  keywords: '렌탈 대여 예약 24시간 48시간 자전거' },
+  { title: '자전거 렌탈(대여)',subtitle: '렌탈(대여) 예약하기',         href: '/rental',  keywords: '렌탈 대여 예약 24시간 48시간 자전거' },
   { title: 'FAQ',        subtitle: '자주 묻는 질문',        href: '/faq',     keywords: '자주 묻는 질문 도움말 안내 faq' },
   { title: '공지사항',   subtitle: '힐링바이크투어 소식',   href: '/notice',  keywords: '공지 공지사항 소식 notice' },
   { title: '문의하기',   subtitle: '1:1 상담 문의',         href: '/contact', keywords: '문의 연락 상담 전화 카카오' },
@@ -47,7 +47,7 @@ function getResults(query: string, tours: Tour[]): SearchResult[] {
       results.push({
         type: 'rental',
         title: `${bike.brand} ${bike.model}`,
-        subtitle: `렌탈 · ${bike.material} · ${bike.size}`,
+        subtitle: `렌탈(대여) · ${bike.material} · ${bike.size}`,
         href: `/rental#${bike.bikeId}`,
       })
     }
@@ -70,7 +70,7 @@ function getResults(query: string, tours: Tour[]): SearchResult[] {
 
 const TYPE_CONFIG = {
   tour:   { label: '투어',   Icon: Route,    color: 'text-emerald-600 bg-emerald-50' },
-  rental: { label: '렌탈',   Icon: Bike,     color: 'text-blue-600 bg-blue-50' },
+  rental: { label: '렌탈(대여)',   Icon: Bike,     color: 'text-blue-600 bg-blue-50' },
   page:   { label: '페이지', Icon: FileText, color: 'text-zinc-500 bg-zinc-100' },
 }
 
