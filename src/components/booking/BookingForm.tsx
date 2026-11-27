@@ -487,40 +487,8 @@ export default function BookingForm() {
               </div>
             )}
 
-            {/* ── 테스트 결제 섹션 (하단) ── */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-amber-700 uppercase tracking-wide">🧪 {isKo ? '테스트 결제 운영 중' : 'Test Payment Active'}</span>
-              </div>
-              <p className="text-[11px] text-amber-700">{isKo ? '아래 결제 수단은 현재 테스트 중입니다. 결제를 완료하더라도 실결제 없이 즉시 취소 처리됩니다.' : 'The payment methods below are in test mode. Any payment will be immediately cancelled — no actual charge.'}</p>
-
-              {/* 이니시스 (카드) */}
-              <label className={`flex items-start gap-3 cursor-pointer rounded-xl border-2 px-4 py-3 transition-all ${paymentMethod === 'card' ? 'border-emerald-500 bg-white' : 'border-amber-200 bg-white hover:border-amber-300'}`}>
-                <input type="radio" name="bookingPayment" value="card" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} className="mt-0.5 accent-emerald-600" />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black" style={{background:'#FEE500',color:'#3A1D1D'}}>K pay</span>
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black bg-[#03C75A] text-white">N pay</span>
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black bg-[#0064FF] text-white">toss</span>
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold bg-zinc-200 text-zinc-700">{isKo ? '카드' : 'Card'}</span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-700">{isKo ? '테스트' : 'TEST'}</span>
-                  </div>
-                  <p className="text-[10px] text-zinc-400 mt-1">{isKo ? '카카오페이 · 네이버페이 · 토스 · 신용카드' : 'KakaoPay · NaverPay · Toss · Credit Card'}</p>
-                </div>
-              </label>
-
-              {/* PayPal */}
-              <label className={`flex items-start gap-3 cursor-pointer rounded-xl border-2 px-4 py-3 transition-all ${paymentMethod === 'paypal' ? 'border-emerald-500 bg-white' : 'border-amber-200 bg-white hover:border-amber-300'}`}>
-                <input type="radio" name="bookingPayment" value="paypal" checked={paymentMethod === 'paypal'} onChange={() => setPaymentMethod('paypal')} className="mt-0.5 accent-emerald-600" />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black bg-[#003087] text-white">PayPal</span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-700">{isKo ? '테스트' : 'TEST'}</span>
-                  </div>
-                  <p className="text-[10px] text-zinc-400 mt-1">{isKo ? 'PayPal · USD 환산 결제 (해외 카드)' : 'PayPal · USD payment (international cards)'}</p>
-                </div>
-              </label>
-            </div>
+            {/* 카드/PayPal(PortOne) 결제는 가맹점 심사 완료 전까지 비노출.
+               관련 로직(handleSubmit의 PortOne 분기, confirmBooking 등)은 보존 — 심사 완료 후 이 블록만 복원하면 됨. */}
           </div>
 
           <Button type="submit" className="w-full" size="lg" loading={loading}>

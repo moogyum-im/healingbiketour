@@ -477,41 +477,8 @@ export default function RentalWidget({
               </div>
             </label>
 
-            {/* 테스트 결제 섹션 — 하단 */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-2">
-              <p className="text-[11px] font-bold text-amber-700 uppercase tracking-wide">🧪 테스트 결제 운영 중</p>
-              <p className="text-[11px] text-amber-600">아래 결제 수단은 현재 테스트 중입니다. 결제를 완료하더라도 실결제 없이 즉시 취소 처리됩니다.</p>
-
-              {/* 이니시스 (카드) */}
-              <label className={`flex items-start gap-3 cursor-pointer rounded-lg border-2 px-3 py-2.5 transition-all ${paymentMethod === 'card' ? 'border-emerald-500 bg-white' : 'border-amber-200 bg-white hover:border-amber-300'}`}>
-                <input type="radio" name="rentalPayment" value="card" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} className="mt-0.5 accent-emerald-600" />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black" style={{background:'#FEE500',color:'#3A1D1D'}}>K pay</span>
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black bg-[#03C75A] text-white">N pay</span>
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black bg-[#0064FF] text-white">toss</span>
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold bg-zinc-200 text-zinc-700">카드</span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-700">테스트</span>
-                  </div>
-                  <p className="text-[10px] text-zinc-400 mt-1">카카오페이 · 네이버페이 · 토스 · 신용카드</p>
-                </div>
-              </label>
-
-              {/* PayPal */}
-              <label className={`flex items-start gap-3 cursor-pointer rounded-lg border-2 px-3 py-2.5 transition-all ${paymentMethod === 'paypal' ? 'border-emerald-500 bg-white' : 'border-amber-200 bg-white hover:border-amber-300'}`}>
-                <input type="radio" name="rentalPayment" value="paypal" checked={paymentMethod === 'paypal'} onChange={() => setPaymentMethod('paypal')} className="mt-0.5 accent-emerald-600" />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-black bg-[#003087] text-white">PayPal</span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-700">테스트</span>
-                  </div>
-                  <p className="text-[10px] text-zinc-400 mt-1">
-                    PayPal · USD 환산 결제 (해외 카드)
-                    {paymentMethod === 'paypal' && ` · 약 $${(totalUsdCents / 100).toFixed(2)}`}
-                  </p>
-                </div>
-              </label>
-            </div>
+            {/* 카드/PayPal(PortOne) 결제는 가맹점 심사 완료 전까지 비노출.
+               관련 로직(handleSubmit의 PortOne 분기, confirmRentalBooking 등)은 보존 — 심사 완료 후 이 블록만 복원하면 됨. */}
             {isBankTransfer && (
               <div className="mt-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 space-y-0.5">
                 <p className="text-[11px] font-bold text-blue-500 uppercase tracking-wide mb-1">입금 계좌</p>
