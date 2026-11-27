@@ -491,7 +491,7 @@ export default function RentalWidget({
 
           <button type="submit" disabled={loading}
             className="w-full rounded-xl bg-emerald-600 py-3.5 text-sm font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed">
-            {loading ? '처리 중...' : isBankTransfer ? `입금 예약 신청하기 (${FMT.format(total)}원)` : `${FMT.format(total)}원 결제하기`}
+            {loading ? '처리 중...' : isBankTransfer ? `결제하기 (${FMT.format(total)}원)` : `${FMT.format(total)}원 결제하기`}
           </button>
         </form>
       )}

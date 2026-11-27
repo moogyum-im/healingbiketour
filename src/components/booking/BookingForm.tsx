@@ -492,10 +492,7 @@ export default function BookingForm() {
           </div>
 
           <Button type="submit" className="w-full" size="lg" loading={loading}>
-            {paymentMethod === 'bank'
-              ? (isKo ? '예약 신청하기' : 'Submit Booking Request')
-              : (isKo ? '결제하기' : 'Pay Now')
-            }
+            {isKo ? '결제하기' : 'Pay Now'}
           </Button>
 
           <div className="flex items-center justify-center gap-2 text-xs text-zinc-400">
