@@ -1,4 +1,10 @@
-export const metadata = { title: '취소 및 환불 정책 | 힐링바이크투어' }
+import type { Metadata } from 'next'
+import { getSeoSettings } from '@/lib/seo'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('policy_refund')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
+}
 
 export default function RefundPolicyPage() {
   return (

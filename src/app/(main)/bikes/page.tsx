@@ -5,10 +5,11 @@ import type { Metadata } from 'next'
 import { getTranslations, getLocale } from 'next-intl/server'
 import { RENTAL_PRICES, type BikeRentalPrice } from '@/lib/rental-prices'
 import { formatPrice, type Currency } from '@/utils/format'
+import { getSeoSettings } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: '자전거렌탈(대여)예약하기',
-  description: '힐링바이크투어의 프리미엄 자전거 라인업을 소개합니다.',
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('bikes')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
 }
 
 const LOCALE_CURRENCY: Record<string, Currency> = {

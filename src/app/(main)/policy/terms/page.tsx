@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
+import { getSeoSettings } from '@/lib/seo'
 
-export const metadata: Metadata = { title: '이용약관' }
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('policy_terms')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
+}
 
 const LAST_UPDATED = '2026년 6월 1일'
 const COMPANY = '힐링바이크투어'

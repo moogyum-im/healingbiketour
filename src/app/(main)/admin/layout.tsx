@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Bike, LayoutDashboard, Map, CalendarDays, Users, MessageSquare, LogOut, ChevronRight, Gift, MessageCircle, Megaphone, HelpCircle, UserCheck, TrendingUp, KeyRound, Layers, Eye } from 'lucide-react'
+import { Bike, LayoutDashboard, Map, CalendarDays, Users, MessageSquare, LogOut, ChevronRight, Gift, MessageCircle, Megaphone, HelpCircle, UserCheck, TrendingUp, KeyRound, Layers, Eye, Search } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { signOut } from '@/lib/actions/auth'
@@ -33,6 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: '/admin/notices', label: '공지사항', icon: Megaphone },
     { href: '/admin/faqs', label: 'FAQ 관리', icon: HelpCircle },
     { href: '/admin/guide', label: '가이드 지원', icon: UserCheck },
+    { href: '/admin/seo', label: 'SEO 설정', icon: Search },
   ]
 
   return (

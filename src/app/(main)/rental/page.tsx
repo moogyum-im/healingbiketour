@@ -6,10 +6,11 @@ import { CheckCircle, Tag, Bike, BatteryCharging } from 'lucide-react'
 import RentalWidget from './RentalWidget'
 import { getLocale } from 'next-intl/server'
 import { formatPrice, type Currency } from '@/utils/format'
+import { getSeoSettings } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: '자전거 렌탈(대여) | 힐링바이크투어',
-  description: '로드·MTB·미니로드 고급 자전거를 합리적인 가격에 렌탈(대여)하세요. 헬멧·자물쇠·펌프 무상 제공.',
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('rental')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
 }
 
 const LOCALE_CURRENCY: Record<string, Currency> = {

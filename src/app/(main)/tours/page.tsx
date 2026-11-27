@@ -7,6 +7,8 @@ import type { TourCategory, TourDifficulty } from '@/types'
 import { getCategoryLabel } from '@/utils/format'
 import AdminAddTourButton from '@/components/tours/AdminAddTourButton'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { getSeoSettings } from '@/lib/seo'
+import type { Metadata } from 'next'
 
 interface ToursPageProps {
   searchParams: Promise<{
@@ -18,9 +20,9 @@ interface ToursPageProps {
   }>
 }
 
-export const metadata = {
-  title: '전체 투어',
-  description: '서울 및 전국의 다양한 자전거 투어를 만나보세요.',
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('tours_list')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
 }
 
 export default async function ToursPage({ searchParams }: ToursPageProps) {

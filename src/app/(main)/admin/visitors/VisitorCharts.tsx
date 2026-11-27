@@ -143,13 +143,13 @@ function TrendLineChart({ trend }: { trend: TrendPoint[] }) {
   )
 }
 
-function SourceBarChart({ sources }: { sources: SourcePoint[] }) {
+function BarChart({ title, sources }: { title: string; sources: SourcePoint[] }) {
   const [hover, setHover] = useState<number | null>(null)
   const maxVal = Math.max(...sources.map((s) => s.count), 1)
 
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white p-5">
-      <h2 className="font-bold text-zinc-900 mb-4">유입 경로 (최근 30일)</h2>
+      <h2 className="font-bold text-zinc-900 mb-4">{title}</h2>
 
       {sources.length === 0 ? (
         <p className="text-sm text-zinc-400">데이터가 아직 없습니다</p>
@@ -165,7 +165,7 @@ function SourceBarChart({ sources }: { sources: SourcePoint[] }) {
                 onMouseEnter={() => setHover(i)}
                 onMouseLeave={() => setHover(null)}
               >
-                <div className="w-20 shrink-0 text-xs text-zinc-500 truncate">{s.label}</div>
+                <div className="w-24 shrink-0 text-xs text-zinc-500 truncate">{s.label}</div>
                 <div className="flex-1 h-6 rounded-md bg-zinc-50 relative overflow-hidden">
                   <div
                     className="h-full rounded-r-md transition-[width] flex items-center"
@@ -188,11 +188,18 @@ function SourceBarChart({ sources }: { sources: SourcePoint[] }) {
   )
 }
 
-export default function VisitorCharts({ trend, sources }: { trend: TrendPoint[]; sources: SourcePoint[] }) {
+export default function VisitorCharts({
+  trend, sources, countries,
+}: {
+  trend: TrendPoint[]
+  sources: SourcePoint[]
+  countries: SourcePoint[]
+}) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <TrendLineChart trend={trend} />
-      <SourceBarChart sources={sources} />
+      <BarChart title="유입 경로 (최근 30일)" sources={sources} />
+      <BarChart title="국가별 방문자 (최근 30일)" sources={countries} />
     </div>
   )
 }

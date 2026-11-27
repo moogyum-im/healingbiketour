@@ -28,6 +28,9 @@ export interface Tour {
   translations?: Partial<Record<string, Partial<TourTranslation>>>
   route?: TourRoute
   sort_order?: number
+  meta_title?: string
+  meta_description?: string
+  meta_keywords?: string[]
   rating: number
   review_count: number
   is_active: boolean

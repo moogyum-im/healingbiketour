@@ -55,13 +55,22 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const mock = mockTours.find((t) => t.slug === slug)
-  if (mock) return { title: mock.title, description: mock.short_description }
 
-  // DB 전용 투어
+  // 관리자가 SEO 메타를 입력했으면 slug 기준으로 tours 테이블에 반영돼 있으므로 우선 조회
   const supabase = await createClient()
-  const { data } = await supabase.from('tours').select('title, short_description').eq('slug', slug).maybeSingle()
-  if (!data) return {}
-  return { title: data.title, description: data.short_description }
+  const { data } = await supabase
+    .from('tours')
+    .select('title, short_description, meta_title, meta_description, meta_keywords')
+    .eq('slug', slug)
+    .maybeSingle()
+
+  if (!data && !mock) return {}
+
+  return {
+    title: data?.meta_title || data?.title || mock?.title,
+    description: data?.meta_description || data?.short_description || mock?.short_description,
+    keywords: data?.meta_keywords?.length ? data.meta_keywords : undefined,
+  }
 }
 
 const difficultyVariant: Record<string, 'success' | 'warning' | 'danger'> = {

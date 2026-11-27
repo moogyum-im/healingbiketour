@@ -48,6 +48,40 @@ export async function revalidateTours(slug?: string) {
   if (slug) revalidatePath(`/tours/${slug}`)
 }
 
+export async function upsertSeoSetting(prevState: unknown, formData: FormData) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: '로그인이 필요합니다.' }
+
+  const { data: role } = await supabase.rpc('get_my_role')
+  if (role !== 'admin') return { error: '권한이 없습니다.' }
+
+  const pageKey = formData.get('page_key') as string
+  const path = formData.get('path') as string
+  const metaTitle = (formData.get('meta_title') as string)?.trim()
+  const metaDescription = (formData.get('meta_description') as string)?.trim()
+  const metaKeywords = (formData.get('meta_keywords') as string)
+    ?.split(',')
+    .map((k) => k.trim())
+    .filter(Boolean)
+
+  if (!pageKey) return { error: '잘못된 요청입니다.' }
+
+  const { error } = await supabase.from('site_seo_settings').upsert({
+    page_key: pageKey,
+    meta_title: metaTitle || null,
+    meta_description: metaDescription || null,
+    meta_keywords: metaKeywords?.length ? metaKeywords : [],
+    updated_at: new Date().toISOString(),
+  })
+
+  if (error) return { error: 'SEO 설정 저장에 실패했습니다.' }
+
+  revalidatePath('/admin/seo')
+  if (path) revalidatePath(path, path === '/' ? 'layout' : 'page')
+  return { success: '저장됐습니다. 사이트에 바로 반영됩니다.' }
+}
+
 export async function updateTourSortOrder(tourId: string, sortOrder: number) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()

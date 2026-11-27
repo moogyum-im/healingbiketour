@@ -1,8 +1,13 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { ChevronRight, Megaphone } from 'lucide-react'
+import { getSeoSettings } from '@/lib/seo'
+import type { Metadata } from 'next'
 
-export const metadata = { title: '공지사항 | 힐링바이크투어' }
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('notice')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
+}
 
 export default async function NoticePage() {
   const supabase = await createClient()

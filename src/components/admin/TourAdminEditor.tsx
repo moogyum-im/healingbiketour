@@ -47,6 +47,9 @@ async function saveTourUpdate(baseTour: Tour, patch: Record<string, unknown>) {
     highlights:        baseTour.highlights ?? [],
     options:           baseTour.options ?? null,
     sort_order:        baseTour.sort_order ?? 999,
+    meta_title:        baseTour.meta_title || null,
+    meta_description:  baseTour.meta_description || null,
+    meta_keywords:     baseTour.meta_keywords ?? [],
     is_active:         baseTour.is_active,
     updated_at:        new Date().toISOString(),
     ...patch,
@@ -113,9 +116,12 @@ function TextEditPanel({
   onDone: () => void
 }) {
   const [form, setForm] = useState({
-    title:       baseTour.title,
-    description: baseTour.description,
-    highlights:  baseTour.highlights.join('\n'),
+    title:            baseTour.title,
+    description:      baseTour.description,
+    highlights:       baseTour.highlights.join('\n'),
+    meta_title:       baseTour.meta_title ?? '',
+    meta_description: baseTour.meta_description ?? '',
+    meta_keywords:    (baseTour.meta_keywords ?? []).join(', '),
   })
   const [isPending, startTransition] = useTransition()
 
@@ -123,9 +129,12 @@ function TextEditPanel({
     startTransition(async () => {
       try {
         await saveTourUpdate(baseTour, {
-          title:       form.title,
-          description: form.description,
-          highlights:  form.highlights.split('\n').map(h => h.trim()).filter(Boolean),
+          title:             form.title,
+          description:       form.description,
+          highlights:        form.highlights.split('\n').map(h => h.trim()).filter(Boolean),
+          meta_title:        form.meta_title.trim() || null,
+          meta_description:  form.meta_description.trim() || null,
+          meta_keywords:     form.meta_keywords.split(',').map(k => k.trim()).filter(Boolean),
         })
         toast.success('저장됐습니다')
         onDone()
@@ -176,6 +185,41 @@ function TextEditPanel({
               onChange={e => setForm(f => ({ ...f, highlights: e.target.value }))}
               className="w-full rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-mono focus:border-emerald-400 focus:outline-none resize-none"
             />
+          </div>
+
+          <div className="border-t border-zinc-100 pt-5 space-y-5">
+            <p className="text-xs font-bold text-zinc-400 uppercase tracking-wide">SEO 설정</p>
+            <div>
+              <label className="block text-xs font-semibold text-zinc-500 mb-1.5">
+                메타 타이틀 <span className="text-zinc-400 font-normal">(비워두면 투어 제목 사용)</span>
+              </label>
+              <input
+                value={form.meta_title}
+                onChange={e => setForm(f => ({ ...f, meta_title: e.target.value }))}
+                className="w-full rounded-xl border border-zinc-200 px-4 py-2.5 text-sm focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-zinc-500 mb-1.5">
+                메타 디스크립션 <span className="text-zinc-400 font-normal">(비워두면 짧은 설명 사용)</span>
+              </label>
+              <textarea
+                rows={2}
+                value={form.meta_description}
+                onChange={e => setForm(f => ({ ...f, meta_description: e.target.value }))}
+                className="w-full rounded-xl border border-zinc-200 px-4 py-2.5 text-sm focus:border-emerald-400 focus:outline-none resize-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-zinc-500 mb-1.5">
+                메타 키워드 <span className="text-zinc-400 font-normal">(쉼표로 구분)</span>
+              </label>
+              <input
+                value={form.meta_keywords}
+                onChange={e => setForm(f => ({ ...f, meta_keywords: e.target.value }))}
+                className="w-full rounded-xl border border-zinc-200 px-4 py-2.5 text-sm focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
           </div>
         </div>
         <div className="flex gap-3 border-t border-zinc-100 px-6 py-4">

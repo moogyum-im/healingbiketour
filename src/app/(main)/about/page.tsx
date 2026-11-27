@@ -3,8 +3,12 @@ import Link from 'next/link'
 import { Bike, MapPin, Shield, Heart, Users, Star, Mail, KeyRound, ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { getSeoSettings } from '@/lib/seo'
 
-export const metadata: Metadata = { title: '회사 소개 | 힐링바이크투어' }
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings('about')
+  return { title: seo.title, description: seo.description, keywords: seo.keywords }
+}
 
 export default async function AboutPage() {
   const t = await getTranslations('about')

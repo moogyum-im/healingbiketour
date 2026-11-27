@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
-import { Eye, Users } from 'lucide-react'
+import { Eye, Users, Globe, MapPin } from 'lucide-react'
 import VisitorCharts from './VisitorCharts'
+import { countryLabel } from '@/lib/countries'
 
 export const metadata = { title: '방문자 통계 | 관리자' }
 
@@ -34,7 +35,7 @@ export default async function AdminVisitorsPage() {
       supabase.from('site_visits').select('*', { count: 'exact', head: true })
         .gte('created_at', new Date().toISOString().split('T')[0]),
       supabase.from('site_visits').select('*', { count: 'exact', head: true }),
-      supabase.from('site_visits').select('created_at, referrer').gte('created_at', since),
+      supabase.from('site_visits').select('created_at, referrer, country').gte('created_at', since),
     ])
 
   // 최근 N일 일자별 방문자 수
@@ -62,9 +63,27 @@ export default async function AdminVisitorsPage() {
     .filter((s) => s.count > 0)
     .sort((a, b) => b.count - a.count)
 
+  // 국내/해외 + 국가별 집계
+  let domesticCount = 0
+  let overseasCount = 0
+  const countryMap = new Map<string, number>()
+  for (const v of recentVisits ?? []) {
+    const code = v.country ?? null
+    if (code === 'KR') domesticCount++
+    else overseasCount++
+    const key = code ?? '알 수 없음'
+    countryMap.set(key, (countryMap.get(key) ?? 0) + 1)
+  }
+  const countries = [...countryMap.entries()]
+    .map(([code, count]) => ({ label: code === '알 수 없음' ? code : countryLabel(code), count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8)
+
   const stats = [
     { label: '오늘 방문자', value: todayVisitors ?? 0, icon: Eye, color: 'bg-sky-50 text-sky-600' },
     { label: '누적 방문자', value: totalVisitors ?? 0, icon: Users, color: 'bg-indigo-50 text-indigo-600' },
+    { label: '국내 방문자 (30일)', value: domesticCount, icon: MapPin, color: 'bg-emerald-50 text-emerald-600' },
+    { label: '해외 방문자 (30일)', value: overseasCount, icon: Globe, color: 'bg-amber-50 text-amber-600' },
   ]
 
   return (
@@ -74,7 +93,7 @@ export default async function AdminVisitorsPage() {
         <p className="mt-1 text-sm text-zinc-500">방문자당 하루 1회로 집계됩니다</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 max-w-md">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-2xl border border-zinc-200 bg-white p-5">
             <div className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl ${stat.color}`}>
@@ -86,7 +105,7 @@ export default async function AdminVisitorsPage() {
         ))}
       </div>
 
-      <VisitorCharts trend={trend} sources={sources} />
+      <VisitorCharts trend={trend} sources={sources} countries={countries} />
     </div>
   )
 }

@@ -33,6 +33,9 @@ interface TourFormData {
   options: TourOption[]
   route: TourRoute
   is_active: boolean
+  meta_title: string
+  meta_description: string
+  meta_keywords: string
 }
 
 interface TourFormProps {
@@ -95,6 +98,9 @@ export default function TourForm({ initialData }: TourFormProps) {
                           ? (initialData.route as TourRoute)
                           : { title: '', title_en: '', summary: [], stops: [] },
     is_active:         Boolean(initialData?.is_active ?? true),
+    meta_title:        String(initialData?.meta_title ?? ''),
+    meta_description:  String(initialData?.meta_description ?? ''),
+    meta_keywords:     Array.isArray(initialData?.meta_keywords) ? (initialData!.meta_keywords as string[]).join(', ') : '',
   })
 
   const supabase = createBrowserClient(
@@ -160,6 +166,9 @@ export default function TourForm({ initialData }: TourFormProps) {
       options:           form.options.length > 0 ? form.options : null,
       route:             form.route,
       is_active:         form.is_active,
+      meta_title:        form.meta_title.trim() || null,
+      meta_description:  form.meta_description.trim() || null,
+      meta_keywords:     form.meta_keywords.split(',').map((s) => s.trim()).filter(Boolean),
       updated_at:        new Date().toISOString(),
     }
 
@@ -441,6 +450,26 @@ export default function TourForm({ initialData }: TourFormProps) {
             <label className={labelCls}>하이라이트</label>
             <textarea rows={4} value={form.highlights} onChange={set('highlights')} className={textareaCls} placeholder={'한강 야경 감상\n여의도 불꽃놀이 포인트'} />
           </div>
+        </div>
+      </section>
+
+      {/* SEO 설정 */}
+      <section className="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+        <div>
+          <h2 className="font-bold text-zinc-900 text-lg">SEO 설정</h2>
+          <p className="text-sm text-zinc-400 mt-1">비워두면 투어명/짧은 설명이 그대로 사용됩니다.</p>
+        </div>
+        <div>
+          <label className={labelCls}>메타 타이틀</label>
+          <input type="text" value={form.meta_title} onChange={set('meta_title')} className={inputCls} />
+        </div>
+        <div>
+          <label className={labelCls}>메타 디스크립션</label>
+          <textarea rows={2} value={form.meta_description} onChange={set('meta_description')} className={textareaCls} />
+        </div>
+        <div>
+          <label className={labelCls}>메타 키워드 <span className="text-zinc-400 font-normal">(쉼표로 구분)</span></label>
+          <input type="text" value={form.meta_keywords} onChange={set('meta_keywords')} className={inputCls} />
         </div>
       </section>
 
