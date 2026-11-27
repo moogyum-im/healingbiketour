@@ -479,14 +479,7 @@ export default function RentalWidget({
 
             {/* 카드/PayPal(PortOne) 결제는 가맹점 심사 완료 전까지 비노출.
                관련 로직(handleSubmit의 PortOne 분기, confirmRentalBooking 등)은 보존 — 심사 완료 후 이 블록만 복원하면 됨. */}
-            {isBankTransfer && (
-              <div className="mt-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 space-y-0.5">
-                <p className="text-[11px] font-bold text-blue-500 uppercase tracking-wide mb-1">입금 계좌</p>
-                <p className="text-sm font-bold text-zinc-900">{BANK_ACCOUNT.bank}  {BANK_ACCOUNT.account}</p>
-                <p className="text-xs text-zinc-500">예금주: {BANK_ACCOUNT.holder}</p>
-                <p className="mt-2 text-xs text-amber-700">예약 신청 후 입금하시면 관리자가 확인 후 예약을 확정합니다.</p>
-              </div>
-            )}
+            <p className="text-[11px] text-zinc-400">결제 완료 후 입금 계좌 안내를 보여드립니다.</p>
           </div>
 
           <button type="submit" disabled={loading}

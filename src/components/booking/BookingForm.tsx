@@ -464,28 +464,9 @@ export default function BookingForm() {
                 <p className="text-[11px] text-zinc-400 mt-0.5">{isKo ? '관리자 확인 후 예약 확정' : 'Confirmed after admin verification'}</p>
               </div>
             </label>
-            {paymentMethod === 'bank' && (
-              <div className="rounded-lg bg-zinc-50 border border-zinc-200 px-4 py-3 space-y-1.5 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-zinc-500">{isKo ? '은행' : 'Bank'}</span>
-                  <span className="font-semibold text-zinc-800">{account.bank}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-zinc-500">{isKo ? '계좌번호' : 'Account No.'}</span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono font-bold text-zinc-900 tracking-wide">{account.account}</span>
-                    <button type="button" onClick={copyAccount} className="flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors">
-                      {copied ? <CopyCheck className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                      {copied ? (isKo ? '복사됨' : 'Copied') : (isKo ? '복사' : 'Copy')}
-                    </button>
-                  </div>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-zinc-500">{isKo ? '예금주' : 'Account Holder'}</span>
-                  <span className="font-semibold text-zinc-800">{account.holder}</span>
-                </div>
-              </div>
-            )}
+            <p className="text-[11px] text-zinc-400">
+              {isKo ? '결제 완료 후 입금 계좌 안내를 보여드립니다.' : 'Account details will be shown after you submit.'}
+            </p>
 
             {/* 카드/PayPal(PortOne) 결제는 가맹점 심사 완료 전까지 비노출.
                관련 로직(handleSubmit의 PortOne 분기, confirmBooking 등)은 보존 — 심사 완료 후 이 블록만 복원하면 됨. */}
